@@ -1,0 +1,80 @@
+import { useNavigate } from 'react-router-dom'
+import { useBucketList } from '../../context/BucketListContext'
+
+function CountryListItem({ country, onRemove, actionLabel, actionClass }) {
+  const navigate = useNavigate()
+
+  return (
+    <div className="list-item" onClick={() => navigate(`/country/${country.cca3}`)}>
+      <div className="list-item__flag">
+        <img src={country.flags?.svg || country.flags?.png} alt={country.name?.common} />
+      </div>
+      <div className="list-item__info">
+        <h3>{country.name?.common}</h3>
+        <p>📍 {country.capital?.[0] || '—'} &nbsp;·&nbsp; 🌍 {country.region}</p>
+      </div>
+      <button
+        className={`list-item__remove ${actionClass}`}
+        onClick={e => { e.stopPropagation(); onRemove(country.cca3) }}
+      >
+        {actionLabel}
+      </button>
+    </div>
+  )
+}
+
+export function BucketList() {
+  const { bucketList, removeFromBucketList, markVisited } = useBucketList()
+
+  if (bucketList.length === 0) {
+    return (
+      <div className="empty-state">
+        <div className="empty-icon">♡</div>
+        <h3>Your bucket list is empty</h3>
+        <p>Go to Explore and save countries you want to visit!</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="list-container">
+      {bucketList.map(c => (
+        <CountryListItem
+          key={c.cca3}
+          country={c}
+          onRemove={removeFromBucketList}
+          actionLabel="Remove"
+          actionClass="remove-btn"
+        />
+      ))}
+    </div>
+  )
+}
+
+export function VisitedList() {
+  const { visited, unmarkVisited } = useBucketList()
+
+  if (visited.length === 0) {
+    return (
+      <div className="empty-state">
+        <div className="empty-icon">✓</div>
+        <h3>No visited countries yet</h3>
+        <p>Mark countries as visited from the Explore page or country detail!</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="list-container">
+      {visited.map(c => (
+        <CountryListItem
+          key={c.cca3}
+          country={c}
+          onRemove={unmarkVisited}
+          actionLabel="Unmark"
+          actionClass="unmark-btn"
+        />
+      ))}
+    </div>
+  )
+}

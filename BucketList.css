@@ -1,0 +1,44 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import { BucketListProvider } from './context/BucketListContext'
+import PrivateRoute from './components/Layout/PrivateRoute'
+import LoginPage from './pages/LoginPage'
+import SignupPage from './pages/SignupPage'
+import ExplorePage from './pages/ExplorePage'
+import CountryDetailPage from './pages/CountryDetailPage'
+import BucketListPage from './pages/BucketListPage'
+import VisitedPage from './pages/VisitedPage'
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <BucketListProvider>
+          <Routes>
+            {/* Public routes */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignupPage />} />
+
+            {/* Protected routes */}
+            <Route path="/explore" element={
+              <PrivateRoute><ExplorePage /></PrivateRoute>
+            } />
+            <Route path="/country/:code" element={
+              <PrivateRoute><CountryDetailPage /></PrivateRoute>
+            } />
+            <Route path="/bucketlist" element={
+              <PrivateRoute><BucketListPage /></PrivateRoute>
+            } />
+            <Route path="/visited" element={
+              <PrivateRoute><VisitedPage /></PrivateRoute>
+            } />
+
+            {/* Default redirect */}
+            <Route path="/" element={<Navigate to="/explore" replace />} />
+            <Route path="*" element={<Navigate to="/explore" replace />} />
+          </Routes>
+        </BucketListProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}

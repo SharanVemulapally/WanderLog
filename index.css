@@ -1,0 +1,21 @@
+import CountryCard from './CountryCard'
+
+export default function CountryGrid({ countries }) {
+  if (countries.length === 0) {
+    return (
+      <div className="empty-state">
+        <div className="empty-icon">🌐</div>
+        <h3>No countries found</h3>
+        <p>Try adjusting your search or filters.</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="country-grid">
+      {countries.map(c => (
+        <CountryCard key={c.cca3} country={c} />
+      ))}
+    </div>
+  )
+}
